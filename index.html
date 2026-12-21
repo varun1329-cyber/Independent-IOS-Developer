@@ -1,1 +1,395 @@
 
+<!DOCTYPE html>
+<!--
+  ==========================================================================
+  File:     index.html
+  Project:  Varun Patel, Independent iOS Developer (portfolio)
+  Author:   Varun Patel
+  Created:  December 21, 2026
+  Updated:  December 21, 2026
+
+  Purpose:
+  A single-page portfolio that introduces me and my iOS apps. HTML, CSS and
+  JavaScript are all in this one file, with no libraries or build step.
+  Light mode only, using the Gold & Light theme from
+  AppThemeFormatStyling.swift. Hosted on GitHub Pages.
+
+  --------------------------------------------------------------------------
+  WHAT EACH SECTION CONTAINS
+  --------------------------------------------------------------------------
+  HEAD
+  1.  Page settings    Viewport, Light-only colour scheme, description, title.
+  2.  Styles           Theme colours (:root), glass surfaces, navigation,
+                       buttons, hero, file placeholders, cards, app carousel,
+                       journey checklist, contact, footer and the rules for
+                       small screens, landscape and Reduce Motion.
+
+  BODY                 (menu links jump to the ids shown)
+  3.  Header           Name and navigation menu.
+  4.  Hero             Introduction, two buttons and portrait.
+  5.  #work            App carousel: EasyListManager and Trips-Manager.
+  6.  #toolbox         Build tools, AI tools and working principles.
+  7.  #journey         My story and timeline.
+  8.  #contact         Email button.
+  9.  Footer           Copyright line.
+
+  SCRIPT
+  10. FILES list       Image file names. The only place to add them.
+  11. Image loader     Swaps each placeholder for its image.
+  12. Carousel         Arrows, dots, swipe tracking and arrow keys.
+  13. Background       Applies the optional background image.
+
+  --------------------------------------------------------------------------
+  HOW TO UPDATE
+  --------------------------------------------------------------------------
+  Images      Upload to the repo, then type each name in FILES. Names are
+              case-sensitive. An empty "" keeps the placeholder.
+  New app     Copy one <article> block in #work, add its two data-slot names
+              to FILES. The carousel creates the dots and count itself.
+  Colours     Edit the variables in :root.
+  Timeline    Edit the list in #journey, then update the "5 of 6 completed"
+              text and the .track i width (completed divided by total).
+  Linked pages: EasyList.html and Trips-Manager.html (same folder).
+  ==========================================================================
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F4F6FB">
+<meta name="description" content="Varun Patel, independent iOS developer building clean, useful SwiftUI apps.">
+<title>Varun Patel - Independent iOS Developer</title>
+<style>
+/* Tokens from AppThemeFormatStyling.swift (Gold & Light) */
+:root{
+  color-scheme:only light;
+  --gold:#7F5A0E; --ink:#0E1A33; --muted:#4C5878;
+  --canvas:#F4F6FB; --canvas-bottom:#E4E9F5;
+  --accent:#C9982F; --border:#D6BE86; --pill:#F7EBCB; --tab:#F3E2B6;
+  --success:#087A55; --line:rgba(201,152,47,.5);
+  --grad:linear-gradient(135deg,#E6BF6A,#B98524);
+  --progress:linear-gradient(90deg,#B07F22,#DDB45E 55%,#C8962E);
+  --r-card:32px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  color:var(--ink);line-height:1.55;background:var(--canvas);overflow-wrap:break-word;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:var(--page,linear-gradient(var(--canvas),var(--canvas-bottom)))}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1040px,100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right));margin:0 auto}
+.grid>*,.hero>*,.project-head>div{min-width:0}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.08;letter-spacing:-.025em}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.015em;margin-bottom:8px}
+h3{font-size:1.1rem}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:24px}
+section{padding:48px 0}
+
+/* Liquid Glass surface */
+.glass{background:linear-gradient(rgba(255,255,255,.85),rgba(241,244,251,.7));
+  border:1.5px solid rgba(255,255,255,.95);border-radius:var(--r-card);
+  box-shadow:0 10px 22px rgba(14,26,51,.12),0 1px 3px rgba(76,88,120,.3);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+header{position:sticky;top:0;z-index:5;padding:calc(12px + env(safe-area-inset-top)) 0 0}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:8px 12px 8px 20px}
+nav strong{font-size:1rem}
+nav div{display:flex;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;
+  text-decoration:none;font-weight:600;font-size:.94rem}
+nav a:hover{background:var(--tab)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;
+  border-radius:999px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--grad);
+  box-shadow:0 10px 22px rgba(127,90,14,.22)}
+.btn.alt{background:#fff;border:1px solid var(--border);color:var(--gold);box-shadow:none}
+.btn:active{transform:scale(.98);opacity:.8}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center;padding-top:64px}
+.hero p{font-size:1.15rem;color:var(--muted);margin:20px 0 28px;max-width:48ch}
+.portrait{padding:12px}
+.portrait .slot{aspect-ratio:4/5;border-radius:22px}
+
+/* File placeholders */
+.slot{display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  border:2px dashed var(--border);background:var(--pill);color:var(--gold);
+  font-weight:600;font-size:.85rem;padding:8px}
+.slot.filled{border:0;padding:0;background:none}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+
+.grid{display:grid;gap:20px}
+.two{grid-template-columns:repeat(2,1fr)}
+.three{grid-template-columns:repeat(3,1fr);margin-top:20px}
+.card{padding:24px}
+.card p{color:var(--muted);margin-top:8px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:16px}
+.chips li{background:var(--pill);border:1px solid var(--border);border-radius:999px;
+  padding:5px 14px;font-size:.9rem;font-weight:600;color:var(--gold)}
+
+.project{display:flex;flex-direction:column;gap:16px}
+.project-head{display:flex;gap:14px;align-items:center}
+.icon{width:64px;height:64px;flex:none;border-radius:14px;font-size:.7rem}
+.shot{height:clamp(220px,60vh,360px);border-radius:22px}
+.shot.filled{background:#fff}
+.shot img{object-fit:contain}
+.project p{margin:0}
+.project .chips{margin:0}
+.project .btn{margin-top:auto;min-height:48px}
+
+.story{padding:32px}
+.story p{max-width:68ch;margin-bottom:14px}
+
+/* App carousel */
+.rail{--w:min(420px,84%);display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:12px calc((100% - var(--w))/2) 32px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail .project{flex:0 0 var(--w);scroll-snap-align:center;transform:scale(.92);opacity:.55;
+  transition:transform .3s,opacity .3s}
+.rail .project.active{transform:none;opacity:1}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px}
+.controls button{cursor:pointer;font:inherit;background:none;border:0;color:var(--gold)}
+.controls .arrow{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--border);font-size:1.6rem;line-height:1}
+.controls button:disabled{opacity:.4;cursor:default}
+.dots{display:flex}
+.dots button{width:32px;height:44px;display:grid;place-items:center}
+.dots button::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--border);transition:width .28s}
+.dots button[aria-current="true"]::before{width:26px;background:var(--progress)}
+.status{text-align:center;color:var(--muted);font-size:.85rem}
+
+/* Journey drawn as an EasyList checklist */
+.track{height:12px;border-radius:999px;border:1.5px solid var(--border);overflow:hidden;margin:12px 0 4px}
+.track i{display:block;width:83.333%;height:100%;border-radius:999px;background:var(--progress)}
+.list{list-style:none;counter-reset:n;padding:8px 20px}
+.list li{counter-increment:n;display:flex;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border:0}
+.list li::before{content:counter(n);flex:none;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;font-weight:600;font-size:1.1rem;background:var(--success);color:#fff}
+.list li.open::before{background:var(--pill);color:var(--gold)}
+.list b{display:block}
+.list span{color:var(--muted);font-size:.94rem}
+
+.contact{text-align:center;padding:40px 24px}
+.contact .lead{margin:0 auto 24px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px 16px calc(32px + env(safe-area-inset-bottom))}
+
+@media (max-width:760px){
+  .hero,.two,.three{grid-template-columns:1fr}
+  .hero{padding-top:32px}
+  .portrait{max-width:340px;width:100%;margin:0 auto}
+  nav{border-radius:24px}
+}
+@media (max-width:520px){
+  html{scroll-padding-top:calc(112px + env(safe-area-inset-top))}
+  nav{justify-content:center;padding:8px 6px 4px}
+  nav div{width:100%;justify-content:space-between;flex-wrap:nowrap}
+  nav a{padding:0 8px;font-size:.88rem}
+  .actions .btn{flex:1 1 100%}
+  .rail{--w:88%;gap:12px}
+  .project,.card{padding:18px}
+  .project .btn{padding:8px 12px;text-align:center}
+  .story{padding:22px}
+  .list{padding:4px 16px}
+}
+@media (max-height:500px){header{position:static}html{scroll-padding-top:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail .project,.dots button::before{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <nav class="glass" aria-label="Main">
+    <strong>Varun Patel</strong>
+    <div>
+      <a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Hi, I’m Varun Patel. I build iOS apps.</h1>
+      <p>Independent iOS developer crafting clean, intuitive and fast native apps with SwiftUI and Xcode.</p>
+      <div class="actions">
+        <a class="btn" href="#work">See my apps</a>
+        <a class="btn alt" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="portrait glass">
+      <div class="slot" data-slot="portrait" data-alt="Portrait of Varun Patel">Your photo</div>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Small steps. Real apps.</h2>
+    <p class="lead">Every project is a chance to learn, solve a practical problem and make the next version a little better.</p>
+    <div class="carousel" role="region" aria-roledescription="carousel" aria-label="My apps">
+    <div class="rail" tabindex="0">
+      <article class="card glass project">
+        <div class="project-head">
+          <div class="slot icon" data-slot="easylistIcon" data-alt="EasyListManager icon">Icon</div>
+          <div><h3>EasyListManager</h3><span>One focused checklist. Zero clutter.</span></div>
+        </div>
+        <div class="slot shot" data-slot="easylistShot" data-alt="EasyListManager screenshot">EasyListManager screenshot</div>
+        <p>Build lists with quick, hands-free voice input, duplicate prevention, progress tracking and one-tap cleanup.</p>
+        <ul class="chips"><li>iOS</li><li>SwiftUI</li><li>Productivity</li></ul>
+        <a class="btn alt" href="EasyList.html">Explore EasyListManager</a>
+      </article>
+
+      <article class="card glass project">
+        <div class="project-head">
+          <div class="slot icon" data-slot="tripsIcon" data-alt="Trips-Manager icon">Icon</div>
+          <div><h3>Trips-Manager</h3><span>Every trip, every currency.</span></div>
+        </div>
+        <div class="slot shot" data-slot="tripsShot" data-alt="Trips-Manager screenshot">Trips-Manager screenshot</div>
+        <p>A private, local-first travel planner and expense tracker that stops date conflicts and exports PDF reports.</p>
+        <ul class="chips"><li>iOS</li><li>SwiftUI</li><li>Finance</li></ul>
+        <a class="btn alt" href="Trips-Manager.html">Explore Trips-Manager</a>
+      </article>
+    </div>
+    <div class="controls">
+      <button type="button" class="arrow prev" aria-label="Previous app">‹</button>
+      <div class="dots"></div>
+      <button type="button" class="arrow next" aria-label="Next app">›</button>
+    </div>
+    <p class="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="toolbox">
+    <h2>Human vision. AI-assisted execution.</h2>
+    <p class="lead">I use AI as a learning partner, to learn faster and work smarter.</p>
+    <div class="grid two">
+      <div class="card glass">
+        <h3>Build</h3>
+        <ul class="chips"><li>Xcode</li><li>Swift</li><li>SwiftUI</li></ul>
+      </div>
+      <div class="card glass">
+        <h3>Think, learn and iterate</h3>
+        <p>Listed from most to least used.</p>
+        <ul class="chips"><li>Claude</li><li>Google Gemini</li><li>Perplexity</li><li>Codex</li><li>Cursor</li><li>ChatGPT</li><li>MS Copilot</li><li>GitHub</li></ul>
+      </div>
+    </div>
+    <div class="grid three">
+      <div class="card glass"><h3>Learn by building</h3><p>I turn new concepts into working experiments, then refine what I learn.</p></div>
+      <div class="card glass"><h3>Solve real problems</h3><p>I start with everyday needs and aim for apps that feel useful, not complicated.</p></div>
+      <div class="card glass"><h3>Improve every iteration</h3><p>Better structure, thoughtful details and a smoother experience, one step at a time.</p></div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h2>My story</h2>
+    <p class="lead">The person behind the code.</p>
+    <div class="story glass">
+      <p>I’m Varun Patel, a curious learner who had always dreamed of building my own apps. For a long time that dream felt out of reach, because I had never written a line of code.</p>
+      <p>AI tools gave me a way to ask questions, explore ideas and make unfamiliar code less intimidating. What inspired me was not skipping the learning. It was finally being able to begin, and to ask: what if I could learn as I build?</p>
+      <p>With a new MacBook Air and a willingness to start from scratch, I turned that question into action. The journey led to EasyListManager and Trips-Manager.</p>
+      <p>Today I share a happy life with my beautiful wife, Smruti, and our two children, Jenil and Anaya. Alongside family and career, I’m making room for a dream that once felt distant.</p>
+      <p><strong>You don’t need to know everything to begin. You just need to take the first step.</strong></p>
+    </div>
+
+    <h3 style="margin-top:32px">5 of 6 completed</h3>
+    <div class="track" aria-hidden="true"><i></i></div>
+    <ol class="list glass" style="margin-top:16px">
+      <li><div><b>1984</b><span>Born in India.</span></div></li>
+      <li><div><b>2005</b><span>Moved to the USA in pursuit of the American Dream.</span></div></li>
+      <li><div><b>2009</b><span>Earned my master’s degree in Computer Science.</span></div></li>
+      <li><div><b>2011</b><span>Began my career in IT Release Management.</span></div></li>
+      <li><div><b>2025</b><span>Started coding with AI tools and built my first iOS apps.</span></div></li>
+      <li class="open"><div><b>Today</b><span>Still growing as a developer while balancing family, career and new ideas.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="contact">
+    <div class="contact glass">
+      <h2>Let’s talk</h2>
+      <p class="lead">Questions, feedback or an app idea? Email me at varun1329@icloud.com.</p>
+      <a class="btn" href="mailto:varun1329@icloud.com">Send email</a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Varun Patel, Independent iOS Developer</footer>
+
+<script>
+/* ADD YOUR FILE NAMES HERE. Names are case-sensitive on GitHub Pages.
+   Example: portrait: "Varun 1.jpg"   or   "images/portrait.jpg"
+   An empty "" keeps the placeholder. */
+const FILES = {
+  background:   "",   // EasyList_PageBackground artwork (optional)
+  portrait:     "",
+  easylistIcon: "", easylistShot: "",
+  tripsIcon:    "", tripsShot:    ""
+};
+
+document.querySelectorAll("[data-slot]").forEach(slot => {
+  const file = FILES[slot.dataset.slot];
+  if (!file) return;
+  const img = new Image();
+  img.alt = slot.dataset.alt;
+  img.onload = () => { slot.replaceChildren(img); slot.classList.add("filled"); };
+  img.src = encodeURI(file);
+});
+
+const rail = document.querySelector(".rail");
+const cards = [...rail.querySelectorAll(".project")];
+const arrows = document.querySelectorAll(".arrow");
+let current = -1;
+
+const go = i => {
+  const card = cards[Math.max(0, Math.min(i, cards.length - 1))];
+  rail.scrollTo({
+    left: card.offsetLeft - rail.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2,
+    behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+  });
+};
+
+const dots = cards.map((card, i) => {
+  const dot = document.createElement("button");
+  dot.type = "button";
+  dot.setAttribute("aria-label", "Show " + card.querySelector("h3").textContent);
+  dot.onclick = () => go(i);
+  document.querySelector(".dots").append(dot);
+  return dot;
+});
+
+function update() {
+  const middle = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+  const gaps = cards.map(c => {
+    const r = c.getBoundingClientRect();
+    return Math.abs(r.left + r.width / 2 - middle);
+  });
+  const i = gaps.indexOf(Math.min(...gaps));
+  if (i === current) return;
+  current = i;
+  cards.forEach((c, n) => c.classList.toggle("active", n === i));
+  dots.forEach((d, n) => d.setAttribute("aria-current", n === i));
+  arrows[0].disabled = i === 0;
+  arrows[1].disabled = i === cards.length - 1;
+  document.querySelector(".status").textContent =
+    `App ${i + 1} of ${cards.length}: ${cards[i].querySelector("h3").textContent}`;
+}
+
+arrows[0].onclick = () => go(current - 1);
+arrows[1].onclick = () => go(current + 1);
+rail.addEventListener("scroll", update, { passive: true });
+rail.addEventListener("keydown", e => {
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); go(current + step); }
+});
+addEventListener("resize", update);
+update();
+
+if (FILES.background) {
+  document.body.style.setProperty("--page",
+    `url("${encodeURI(FILES.background)}") center / cover, #F4F6FB`);
+}
+</script>
+</body>
+</html>
