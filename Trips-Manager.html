@@ -458,9 +458,6 @@ LAYOUT NOTE
             .hero-actions .btn { width: 100%; }
             .feature-grid, .steps, .honest-grid { gap: 0.65rem; }
 
-            /* phones: hide Home pill in the nav */
-            .site-nav a[href="/"] { display: none; }
-
             /* What it does & Care in the details: compact 2-column tiles; tap a tile for modal details */
             .feature-grid, .honest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
             .feature, .honest-grid .feature {
@@ -557,7 +554,7 @@ LAYOUT NOTE
     <header class="site-header">
         <div class="wrap header-in">
             <a class="brand" href="./index.html" aria-label="Trips-Manager home">
-                <img src="./AppIcon.jpeg" alt="" width="44" height="44">
+                <img src="./TripsManagerIcon.jpeg" alt="" width="44" height="44">
                 <span>
                     <span class="brand-name">Trips-Manager</span>
                     <span class="brand-role">Travel planner for iPhone</span>
@@ -565,7 +562,7 @@ LAYOUT NOTE
             </a>
 
             <nav class="site-nav" aria-label="Sections">
-                <a href="/">Home</a>
+                <a href="./index.html#tripsManagerProject">Home</a>
                 <a href="#features">Features</a>
                 <a href="#screens">Screens</a>
                 <a href="#privacy">Privacy</a>
@@ -595,10 +592,10 @@ LAYOUT NOTE
                 <div class="hero-visual">
                     <div class="phone" aria-hidden="true">
                         <div class="phone-screen">
-                            <img src="./Launch.png" alt="Trips-Manager launch screen on iPhone" width="1206" height="2622">
+                            <img src="./01_Plan_Every_Trip.jpg" alt="Trips-Manager screen for planning and tracking trips" width="1206" height="2622">
                         </div>
                     </div>
-                    <p class="art-caption">The launch screen welcomes you into the Sunshine theme before opening your active trip.</p>
+                    <p class="art-caption">Plan and track every trip from one clear home screen.</p>
                 </div>
             </section>
 
@@ -683,42 +680,42 @@ LAYOUT NOTE
                         <figure>
                             <div class="phone" style="width:min(17rem,68vw);margin:0;">
                                 <div class="phone-screen">
-                                    <img id="screenPreviewImg" src="./Home_TripCard.png" alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses." width="1206" height="2622" loading="lazy">
+                                    <img id="screenPreviewImg" src="./01_Plan_Every_Trip.jpg" alt="Trips-Manager screen for planning and tracking trips" width="1206" height="2622" loading="lazy">
                                 </div>
                             </div>
-                            <p id="screenPreviewCaption" class="art-caption">Home, with a trip in its grace day.</p>
+                            <p id="screenPreviewCaption" class="art-caption">Plan every trip.</p>
                         </figure>
                     </div>
 
                     <ul class="screens-list" role="group" aria-label="App screens">
                         <li>
-                            <button type="button" class="screen-card" aria-pressed="true" data-img="./Home_TripCard.png" data-caption="Home, with a trip in its grace day." data-alt="Trips-Manager home screen: a Banff Day Hike trip in its grace period, a CAD 180 budget at 59 percent, USD 78.11 spent and three expenses.">
+                            <button type="button" class="screen-card" aria-pressed="true" data-img="./01_Plan_Every_Trip.jpg" data-caption="Plan every trip." data-alt="Trips-Manager screen for planning and tracking trips.">
                                 <span class="mark" aria-hidden="true">1</span>
-                                <div><h3>The trip you need now</h3><p>The card shows the place, the name, the dates and the state: upcoming, active, grace day or read only.</p></div>
+                                <div><h3>Plan every trip</h3><p>Create trips with a destination, dates and budget, then see which trip needs your attention now.</p></div>
                             </button>
                         </li>
                         <li>
-                            <button type="button" class="screen-card" aria-pressed="false" data-img="./TripDetails.png" data-caption="Trip details with itinerary, checklist and expenses." data-alt="Trips-Manager trip details screen showing daily itinerary, pre-trip checklist and logged expenses.">
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./02_Plan_Every_Detail.jpg" data-caption="Plan every detail." data-alt="Trips-Manager screen for organizing the details of a trip.">
                                 <span class="mark" aria-hidden="true">2</span>
-                                <div><h3>Trip details, plans &amp; expenses</h3><p>Open any trip to see its daily itinerary, pre-trip checklist and every logged expense in one place.</p></div>
+                                <div><h3>Plan every detail</h3><p>Keep trip details and planning tasks together so everything is ready before you go.</p></div>
                             </button>
                         </li>
                         <li>
-                            <button type="button" class="screen-card" aria-pressed="false" data-img="./ExpeseBreakDown.png" data-caption="Home budget bar and currency breakdown." data-alt="Trips-Manager expense breakdown screen summarizing budget progress and spending by currency.">
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./03_Day_By_Day_Itinerary.jpg" data-caption="A day-by-day itinerary." data-alt="Trips-Manager screen showing a day-by-day trip itinerary.">
                                 <span class="mark" aria-hidden="true">3</span>
-                                <div><h3>Budget &amp; expense breakdown</h3><p>A bar, a percentage and the amount left, in the trip currency. The spending total sits next to it in your home currency.</p></div>
+                                <div><h3>Day-by-day itinerary</h3><p>Organize the trip one day at a time, with your plans easy to find as you travel.</p></div>
                             </button>
                         </li>
                         <li>
-                            <button type="button" class="screen-card" aria-pressed="false" data-img="./PastTrips.png" data-caption="Past Trips keeps completed trips ready to review." data-alt="Trips-Manager Past Trips screen listing finished trips as read-only records with final summaries.">
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./04_Expenses_And_Budget.jpg" data-caption="Expenses and budget, together." data-alt="Trips-Manager screen showing trip expenses and budget progress.">
                                 <span class="mark" aria-hidden="true">4</span>
-                                <div><h3>Past trips archive</h3><p>Finished trips move automatically to Past Trips as read-only records with their final summary.</p></div>
+                                <div><h3>Expenses &amp; budget</h3><p>Track what you spend against your trip budget, with amounts organized by currency.</p></div>
                             </button>
                         </li>
                         <li>
-                            <button type="button" class="screen-card" aria-pressed="false" data-img="./Profile.png" data-caption="Profile holds settings, PDF tools and legal info." data-alt="Trips-Manager Profile screen with home currency, reminders, PDF export and import, and legal details.">
+                            <button type="button" class="screen-card" aria-pressed="false" data-img="./05_Past_Trips.jpg" data-caption="Past trips, ready to revisit." data-alt="Trips-Manager screen listing past trips for review.">
                                 <span class="mark" aria-hidden="true">5</span>
-                                <div><h3>Profile &amp; settings</h3><p>Profile holds your home currency, reminders, PDF export and import, and legal details in one grouped list.</p></div>
+                                <div><h3>Past trips</h3><p>Keep completed trips available to review whenever you need their details again.</p></div>
                             </button>
                         </li>
                     </ul>
