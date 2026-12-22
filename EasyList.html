@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+==============================================================================
+PROJECT : EasyList - App website
+FILE    : EasyList.html (single file: HTML + CSS + JavaScript, no build step)
+AUTHOR  : Varun Patel
+
+WHAT THIS PAGE IS
+  The public website for the EasyList iPhone app. Its layout and Gold & Light theme
+  match the companion Trips-Manager page and the portfolio.
+
+ASSETS
+  App icon, screenshots and feature artwork are placeholders for later assets.
+
+FACTS
+  App details are based on the supplied App Store upload information and project documentation.
+  Current release: 5.0 (build 9), updated December 21, 2026.
+  No App Store download link is shown because no listing URL was supplied.
+
+LAYOUT NOTE
+  Fluid, mobile-first layout: grids use auto-fit, type and spacing use clamp(),
+  the section nav becomes a swipeable pill row on small screens.
+==============================================================================
+-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#F4F6FB">
+    <meta name="description" content="EasyList is a fast, focused iPhone checklist for shopping, errands and daily tasks. Type or speak items, set priorities and reminders, and track progress. Your list stays on your iPhone.">
+    <meta name="author" content="Varun Patel">
+    <title>EasyList - One Focused Checklist for iPhone</title>
+    <!-- Add the EasyList favicon asset when the icon artwork is ready. -->
+    <style>
+        /* 1. TOKENS - Gold & Light theme shared with index.html */
+        :root {
+            color-scheme: only light;
+            --page: #F4F6FB;
+            --card: #FFFFFF;
+            --card-solid: #FFFFFF;
+            --text: #0E1A33;
+            --muted: #4C5878;
+            --accent: #7F5A0E;
+            --accent-strong: #7F5A0E;
+            --accent-tint: #F7EBCB;
+            --border: rgba(201, 152, 47, 0.35);
+            --shadow: 0 10px 22px rgba(14, 26, 51, 0.10);
+            --radius: clamp(18px, 2.4vw, 24px);
+            --gutter: clamp(1rem, 5vw, 4rem);
+            --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+
+        /* 2. BASE */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; background: linear-gradient(#F4F6FB, #E4E9F5) fixed / 100% 100% no-repeat; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            color: var(--text);
+            font: 400 1rem/1.6 var(--font);
+            overflow-wrap: break-word;
+            background: linear-gradient(#F4F6FB, #E4E9F5) fixed / 100% 100% no-repeat;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+        ul, ol { padding: 0; list-style: none; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+        .wrap {
+            width: 100%; max-width: 72rem; margin-inline: auto;
+            padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+        }
+        .skip-link {
+            position: fixed; inset-block-start: 0.75rem; inset-inline-start: 0.75rem; z-index: 100;
+            padding: 0.7rem 1rem; border-radius: 12px; background: linear-gradient(135deg, #E6BF6A, #B98524); color: #0E1A33;
+            font-size: 0.875rem; font-weight: 600; transform: translateY(-180%);
+            transition: transform 0.18s;
+        }
+        .skip-link:focus { transform: none; }
+
+        /* 3. HEADER */
+        .site-header {
+            position: sticky; inset-block-start: 0; z-index: 30;
+            padding-block-start: env(safe-area-inset-top);
+            border-block-end: 1px solid var(--border);
+            background: color-mix(in srgb, var(--page) 88%, transparent);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            backdrop-filter: saturate(180%) blur(20px);
+        }
+        .header-in {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 0.25rem 0.75rem; min-height: 4.25rem;
+        }
+        .brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; border-radius: 14px; padding-block: 0.4rem; }
+        .brand img {
+            width: 2.6rem; height: 2.6rem; flex: 0 0 2.6rem;
+            object-fit: cover; border-radius: 0.8rem;
+            box-shadow: 0 6px 16px rgba(127, 90, 14, 0.22);
+        }
+        .brand-name { display: block; font-size: 1.02rem; font-weight: 750; letter-spacing: -0.02em; line-height: 1.2; }
+        .brand-role { display: block; margin-block-start: 0.1rem; color: var(--muted); font-size: 0.72rem; font-weight: 500; }
+        .site-nav { display: flex; align-items: center; gap: 0.25rem; }
+        .site-nav a {
+            padding: 0.5rem 0.8rem; border-radius: 999px;
+            color: var(--muted); font-size: 0.86rem; font-weight: 600; white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .site-nav a:hover { color: var(--accent-strong); background: var(--accent-tint); }
+
+        /* 4. HERO */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.85fr);
+            align-items: center;
+            gap: clamp(2rem, 6vw, 4.5rem);
+            padding-block: clamp(2rem, 6vw, 5rem) clamp(2.5rem, 7vw, 6rem);
+        }
+        .eyebrow {
+            color: var(--accent-strong); font-size: 0.74rem; font-weight: 750;
+            letter-spacing: 0.16em; text-transform: uppercase;
+        }
+        h1 {
+            max-width: 14ch; margin-block-start: 0.8rem;
+            font-size: clamp(2.35rem, 5.4vw + 0.5rem, 4.6rem);
+            font-weight: 800; letter-spacing: -0.055em; line-height: 1;
+            text-wrap: balance;
+        }
+        h1 span { color: var(--accent); }
+        .lead {
+            max-width: 34rem; margin-block-start: 1.25rem;
+            color: var(--muted); font-size: clamp(1rem, 0.6vw + 0.88rem, 1.18rem);
+            line-height: 1.7;
+        }
+        .tagline {
+            max-width: 32rem; margin-block-start: 0.9rem;
+            color: var(--accent-strong); font-size: 0.92rem; font-weight: 650;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block-start: 1.35rem; }
+        .chips li {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.38rem 0.75rem; border: 1px solid var(--border); border-radius: 999px;
+            background: var(--card); color: var(--muted); font-size: 0.78rem; font-weight: 550;
+        }
+        .chips li::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block-start: 1.7rem; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+            min-height: 3rem; padding: 0.65rem 1.3rem;
+            border: 1px solid transparent; border-radius: 999px;
+            background: linear-gradient(135deg, #E6BF6A, #B98524); color: #0E1A33;
+            font-size: 0.9rem; font-weight: 650; text-align: center;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+        .btn:hover { background: linear-gradient(135deg, #E6BF6A, #B98524); }
+        .btn:active { transform: scale(0.97); }
+        .btn-ghost { background: var(--card); border-color: var(--border); color: var(--text); }
+        .btn-ghost:hover { background: var(--accent-tint); }
+        .release-note { margin-block-start: 0.9rem; color: var(--muted); font-size: 0.76rem; line-height: 1.5; }
+
+        .hero-visual { position: relative; display: grid; justify-items: center; gap: 0; min-width: 0; }
+        .phone {
+            position: relative; width: min(15rem, 62vw);
+            margin: 0 auto;
+            padding: 0.4rem; border-radius: 2.1rem;
+            background: #0d1012;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.16), 0 18px 40px rgba(14, 26, 51, 0.28);
+        }
+        .phone-screen { overflow: hidden; border-radius: 1.75rem; background: #F4F6FB; aspect-ratio: 1206 / 2622; }
+        .phone-screen img { width: 100%; height: 100%; object-fit: cover; }
+        .art-caption { margin-block-start: 0.8rem; max-width: 18rem; color: var(--muted); font-size: 0.76rem; text-align: center; }
+
+        /* 5. SECTIONS AND CARDS */
+        .section { padding-block: clamp(2.25rem, 6vw, 5rem); border-block-start: 1px solid var(--border); scroll-margin-top: 5rem; }
+        .section-head { max-width: 40rem; margin-block-end: clamp(1.1rem, 3vw, 1.75rem); }
+        h2 {
+            margin-block-start: 0.5rem;
+            font-size: clamp(1.6rem, 2.8vw + 0.8rem, 2.5rem);
+            font-weight: 780; letter-spacing: -0.035em; line-height: 1.12;
+            text-wrap: balance;
+        }
+        h2 span { color: var(--accent); }
+        .section-head p { margin-block-start: 0.7rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+        .card { border: 1px solid var(--border); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+
+        /* tap hint (phones only) */
+        .tap-hint {
+            display: none; align-items: center; gap: 0.5rem;
+            margin-block-start: 0.8rem; padding: 0.55rem 0.8rem;
+            border: 1px dashed var(--border); border-radius: 0.8rem;
+            background: var(--accent-tint);
+            font-size: 0.8rem; font-weight: 600; line-height: 1.4;
+        }
+        .section-head p.tap-hint { margin-block-start: 0.8rem; color: var(--accent-strong); font-size: 0.8rem; }
+        .tap-hint svg { flex: 0 0 1rem; width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* feature & detail pop-up */
+        .modal {
+            position: fixed; inset: 0; z-index: 60;
+            display: grid; place-items: center;
+            padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+            background: rgba(14, 26, 51, 0.45);
+            -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+            animation: modal-fade 0.18s ease-out;
+        }
+        .modal[hidden] { display: none; }
+        .modal-panel {
+            position: relative; width: min(100%, 24rem); max-height: 100%; overflow-y: auto;
+            padding: 1.5rem 1.35rem 1.35rem;
+            border: 1px solid var(--border); border-radius: 1.5rem;
+            background: var(--card-solid); box-shadow: 0 30px 80px rgba(14, 26, 51, 0.25);
+            animation: modal-pop 0.2s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+        .modal-close {
+            position: absolute; inset-block-start: 0.7rem; inset-inline-end: 0.7rem;
+            display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0;
+            border: 0; border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
+            cursor: pointer;
+        }
+        .modal-close:hover { background: var(--accent-tint); }
+        .modal-close svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+        .modal-icon { width: 3.2rem; height: 3.2rem; margin-block-end: 0.9rem; border-radius: 1rem; display: grid; place-items: center; color: var(--m-color, var(--accent)); background: var(--m-bg, var(--accent-tint)); }
+        .modal-icon svg { width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .modal-title { padding-inline-end: 2.5rem; font-size: 1.2rem; font-weight: 760; letter-spacing: -0.02em; line-height: 1.25; }
+        .modal-text { margin-block-start: 0.6rem; color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+        .modal-quote { margin-block-start: 0.85rem; }
+        .modal-quote[hidden] { display: none; }
+        .modal-hint { margin-block-start: 1rem; color: var(--muted); font-size: 0.72rem; text-align: center; opacity: 0.8; }
+        body.modal-open { overflow: hidden; }
+        @keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes modal-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+        /* stats */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); gap: 0.75rem; }
+        .stat { padding: 1rem 1.1rem; border: 1px solid var(--border); border-radius: 1.1rem; background: var(--card); }
+        .stat strong { display: block; font-size: clamp(1.15rem, 1vw + 1rem, 1.35rem); font-weight: 780; letter-spacing: -0.02em; }
+        .stat span { display: block; margin-block-start: 0.15rem; color: var(--muted); font-size: 0.78rem; }
+
+        /* features & care cards */
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0.8rem; }
+        .feature {
+            display: flex; align-items: flex-start; gap: 0.85rem;
+            padding: 1.1rem; border: 1px solid var(--border); border-radius: 1.15rem;
+            background: var(--card); box-shadow: 0 1px 2px rgba(14, 26, 51, 0.03);
+        }
+        .feature > div { min-width: 0; }
+        .feature-icon {
+            display: grid; place-items: center; flex: 0 0 2.6rem;
+            width: 2.6rem; height: 2.6rem; border-radius: 0.8rem;
+            color: var(--feature-color, var(--accent));
+            background: var(--feature-bg, var(--accent-tint));
+        }
+        .feature-icon svg {
+            width: 1.35rem; height: 1.35rem;
+            fill: none; stroke: currentColor; stroke-width: 1.7;
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+        .feature h3 { font-size: 0.95rem; font-weight: 700; line-height: 1.4; }
+        .feature p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+        .feature p.quote { margin-block-start: 0.75rem; color: var(--accent-strong); font-size: 0.82rem; line-height: 1.55; }
+        .feature { --feature-color: var(--accent); --feature-bg: var(--accent-tint); }
+
+        /* care in the details 2-column desktop grid */
+        .honest-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 0.85rem; }
+        .honest-grid .feature { padding: clamp(1.1rem, 3vw, 1.5rem); border-radius: var(--radius); box-shadow: var(--shadow); }
+        .honest-grid .feature h3 { font-size: 1rem; font-weight: 750; }
+        .honest-grid .feature p:not(.quote) { margin-block-start: 0.4rem; font-size: 0.88rem; line-height: 1.75; }
+
+        /* screens */
+        .screens { display: grid; grid-template-columns: minmax(14rem, 0.72fr) minmax(0, 1fr); gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+        .screens-visual { display: grid; justify-items: center; min-width: 0; }
+        .screens-list { display: grid; gap: 0.75rem; min-width: 0; width: 100%; }
+        .screens-list li { min-width: 0; width: 100%; }
+        .screen-card {
+            appearance: none; -webkit-appearance: none;
+            display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.7rem;
+            align-items: start; width: 100%; margin: 0;
+            padding: 0.9rem 1rem;
+            border: 1px solid var(--border); border-radius: 1rem;
+            background: var(--card); color: inherit;
+            font: inherit; text-align: left;
+            cursor: pointer; -webkit-tap-highlight-color: transparent;
+            transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        }
+        .screen-card > div { min-width: 0; width: 100%; }
+        .screen-card .mark {
+            display: grid; place-items: center; width: 1.6rem; height: 1.6rem;
+            border-radius: 50%; background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.72rem; font-weight: 750;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .screen-card h3 { display: block; width: 100%; font-size: 0.93rem; font-weight: 700; line-height: 1.35; }
+        .screen-card p { display: block; width: 100%; margin-block-start: 0.15rem; color: var(--muted); font-size: 0.83rem; line-height: 1.6; }
+        .screen-card:hover {
+            border-color: rgba(201, 152, 47, 0.65);
+            background: #FFFFFF;
+        }
+        .screen-card[aria-pressed="true"] {
+            border-color: var(--accent);
+            background: var(--card-solid);
+            box-shadow: 0 8px 24px rgba(14, 26, 51, 0.12);
+        }
+        .screen-card[aria-pressed="true"] .mark {
+            background: var(--accent);
+            color: #fff;
+        }
+        .phone-screen img { transition: opacity 0.18s ease; }
+        .phone-screen img.is-switching { opacity: 0.25; }
+
+        /* steps */
+        .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr)); gap: 0.8rem; counter-reset: step; }
+        .step { position: relative; padding: 1.15rem; border: 1px solid var(--border); border-radius: 1.15rem; background: var(--card); }
+        .step::before {
+            counter-increment: step; content: counter(step);
+            display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+            margin-block-end: 0.65rem; border-radius: 0.7rem;
+            background: linear-gradient(135deg, #E6BF6A, #B98524); color: #0E1A33; font-size: 0.8rem; font-weight: 750;
+        }
+        .step h3 { font-size: 0.95rem; font-weight: 700; }
+        .step p { margin-block-start: 0.25rem; color: var(--muted); font-size: 0.84rem; line-height: 1.65; }
+
+        .quote {
+            padding: 0.8rem 0.95rem;
+            border-inline-start: 3px solid var(--accent);
+            border-radius: 0.6rem; background: var(--accent-tint);
+            color: var(--accent-strong); font-size: 0.84rem; font-weight: 600;
+        }
+
+        /* privacy - linear layout with theme formatting across all viewports */
+        .privacy { padding: clamp(1.15rem, 4vw, 2.1rem); }
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.38rem 0.75rem; border-radius: 999px;
+            background: var(--accent-tint); color: var(--accent-strong);
+            font-size: 0.75rem; font-weight: 650; line-height: 1.35;
+        }
+        .badge::before { content: ""; flex: 0 0 0.4rem; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); }
+        .privacy-list { display: grid; gap: 1.15rem; margin-block-start: 1.15rem; }
+        .p-item {
+            padding-block-start: 1.1rem;
+            border-block-start: 1px solid var(--border);
+        }
+        .p-item:first-child {
+            padding-block-start: 0;
+            border-block-start: 0;
+        }
+        .p-item h3 {
+            display: flex; align-items: center; gap: 0.55rem;
+            font-size: 1rem; font-weight: 730; color: var(--text); line-height: 1.35;
+        }
+        .p-item h3::before {
+            content: ""; flex: 0 0 0.45rem; width: 0.45rem; height: 0.45rem;
+            border-radius: 50%; background: var(--accent);
+        }
+        .privacy p, .privacy li { color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+        .privacy p { margin-block-start: 0.45rem; max-width: 52rem; }
+        .privacy strong { color: var(--accent-strong); font-weight: 650; }
+        .privacy ul { margin-block-start: 0.5rem; max-width: 52rem; }
+        .privacy li { position: relative; padding-inline-start: 1.05rem; }
+        .privacy li + li { margin-block-start: 0.35rem; }
+        .privacy li::before {
+            content: ""; position: absolute; inset-block-start: 0.7rem; inset-inline-start: 0;
+            width: 0.28rem; height: 0.28rem; border-radius: 50%; background: var(--accent);
+        }
+        .privacy a, .faq a { color: var(--accent-strong); font-weight: 600; text-decoration: underline; text-underline-offset: 0.18em; }
+        .policy-note { margin-block-start: 1.35rem; padding-block-start: 0.9rem; border-block-start: 1px solid var(--border); font-size: 0.79rem; }
+
+        /* faq */
+        .faq { display: grid; gap: 0.6rem; max-width: 52rem; }
+        .faq details { border: 1px solid var(--border); border-radius: 1rem; background: var(--card); overflow: hidden; }
+        .faq summary {
+            display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+            min-height: 3.2rem; padding: 0.85rem 1.05rem; cursor: pointer;
+            font-size: 0.93rem; font-weight: 680; list-style: none; line-height: 1.4;
+        }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; flex: 0 0 auto; color: var(--accent); font-size: 1.25rem; font-weight: 700; }
+        .faq details[open] summary::after { content: "\2212"; }
+        .faq details p { padding: 0 1.05rem 1rem; color: var(--muted); font-size: 0.88rem; line-height: 1.75; }
+
+        /* closing */
+        .closing { padding-block: clamp(2.25rem, 6vw, 4.2rem); }
+        .closing-card {
+            display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+            gap: 1.2rem; padding: clamp(1.3rem, 4vw, 2rem);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            background:
+                linear-gradient(135deg, #FFFFFF, #F7EBCB),
+                var(--card);
+            box-shadow: var(--shadow);
+        }
+        .closing-card h2 { margin-block-start: 0.2rem; font-size: clamp(1.3rem, 2.2vw + 0.6rem, 1.9rem); }
+        .closing-card p { margin-block-start: 0.3rem; color: var(--muted); font-size: 0.88rem; }
+
+        /* back to top */
+        .to-top {
+            position: fixed; z-index: 25;
+            inset-block-end: max(1rem, env(safe-area-inset-bottom));
+            inset-inline-end: max(1rem, env(safe-area-inset-right));
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            min-height: 2.75rem; min-width: 2.75rem; padding: 0.5rem 0.95rem;
+            border: 1px solid var(--border); border-radius: 999px;
+            background: color-mix(in srgb, var(--card-solid) 88%, transparent);
+            -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+            box-shadow: 0 8px 24px rgba(14, 26, 51, 0.16);
+            color: var(--accent-strong); font-size: 0.78rem; font-weight: 650;
+            transition: background-color 0.2s, transform 0.15s;
+        }
+        .to-top:hover { background: var(--accent-tint); }
+        .to-top:active { transform: scale(0.96); }
+        .to-top svg { width: 1rem; height: 1rem; }
+
+        /* footer */
+        .site-footer { padding-block: 1.5rem calc(1.5rem + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--border); }
+        .footer-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.2rem; color: var(--muted); font-size: 0.8rem; }
+        .footer-in a { color: var(--accent-strong); font-weight: 600; }
+        .footer-in a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
+
+        /* 6. RESPONSIVE */
+        @media (min-width: 90rem) {
+            html { font-size: 106.25%; }
+        }
+
+        /* tablet and below: stack hero and screens */
+        /* tablet and below: stack hero and keep screens side-by-side */
+        @media (max-width: 55rem) {
+            .hero { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+            h1 { max-width: 16ch; }
+            .phone { width: min(15rem, 58vw); }
+            .screens { grid-template-columns: minmax(11rem, 0.72fr) minmax(0, 1fr); gap: 1.5rem; }
+        }
+
+        /* phones: nav becomes a swipeable pill row under the brand */
+        @media (max-width: 48rem) {
+            .header-in { min-height: 0; padding-block-start: 0.2rem; }
+            .brand-role { display: none; }
+            .site-nav {
+                flex: 1 0 100%; order: 3;
+                margin-inline: calc(var(--gutter) * -1);
+                padding: 0.1rem var(--gutter) 0.55rem;
+                overflow-x: auto; overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity; scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+                mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
+                -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent 100%);
+            }
+            .site-nav::-webkit-scrollbar { display: none; }
+            .site-nav a {
+                flex: 0 0 auto; scroll-snap-align: start;
+                padding: 0.5rem 0.95rem; border: 1px solid var(--border); background: var(--card);
+            }
+            html { scroll-padding-top: 8rem; }
+            .section { scroll-margin-top: 7.5rem; }
+            .hero-actions { flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+            .feature-grid, .steps, .honest-grid { gap: 0.65rem; }
+
+            /* What it does & Care in the details: compact 2-column tiles; tap a tile for modal details */
+            .feature-grid, .honest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .feature, .honest-grid .feature {
+                align-items: center; gap: 0.55rem; padding: 0.55rem 0.6rem;
+                border-radius: 0.9rem; box-shadow: 0 1px 2px rgba(14, 26, 51, 0.03);
+                cursor: pointer; -webkit-tap-highlight-color: transparent;
+            }
+            .feature-icon { flex-basis: 2rem; width: 2rem; height: 2rem; border-radius: 0.6rem; }
+            .feature-icon svg { width: 1.05rem; height: 1.05rem; }
+            .feature h3, .honest-grid .feature h3 {
+                display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+                font-size: 0.76rem; font-weight: 700; line-height: 1.3;
+            }
+            .feature h3::after { content: "\203A"; flex: 0 0 auto; color: var(--accent); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+            .feature p, .honest-grid .feature p:not(.quote), .feature p.quote { display: none; }
+            .tap-hint { display: flex; }
+
+            /* The screens: whole phone image + all 5 cards fit in one mobile viewport */
+            .screens { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr); gap: 0.55rem; align-items: center; }
+            .screens-visual { order: 0; margin: 0; display: block; min-width: 0; }
+            .screens-visual figure { margin: 0; display: flex; flex-direction: column; align-items: center; width: 100%; }
+            .screens-visual .phone {
+                width: min(100%, 10.5rem, calc((100dvh - 14rem) * 0.46 + 0.6rem)) !important;
+                max-width: 100%; margin: 0 auto; flex: 0 0 auto; display: block;
+                padding: 0.28rem; border-radius: 1.5rem;
+            }
+            .screens-visual .phone-screen { width: 100%; min-height: 0; height: auto; aspect-ratio: 1206 / 2622; border-radius: 1.25rem; background: #F4F6FB; }
+            .screens-visual .phone-screen img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
+            .screens-visual .art-caption { margin-block-start: 0.4rem; font-size: 0.62rem; line-height: 1.3; text-align: center; }
+            .screens-list { display: grid; grid-template-rows: none; gap: 0.35rem; height: auto; align-self: center; }
+            .screens-list li { display: flex; }
+            .screen-card { grid-template-columns: 1.1rem minmax(0, 1fr); gap: 0.4rem; align-items: center; padding: 0.45rem 0.5rem; border-radius: 0.8rem; height: auto; }
+            .screen-card .mark { width: 1.1rem; height: 1.1rem; font-size: 0.58rem; }
+            .screen-card h3 { font-size: 0.7rem; line-height: 1.22; }
+            .screen-card p {
+                margin-block-start: 0.1rem; font-size: 0.6rem; line-height: 1.3;
+                display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden;
+            }
+
+            /* How it works: 2 x 2 */
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; }
+            .step { padding: 0.65rem 0.7rem; border-radius: 0.9rem; }
+            .step::before { width: 1.5rem; height: 1.5rem; margin-block-end: 0.4rem; border-radius: 0.5rem; font-size: 0.72rem; }
+            .step h3 { font-size: 0.8rem; }
+            .step p { margin-block-start: 0.15rem; font-size: 0.7rem; line-height: 1.45; }
+
+            /* Privacy and data: linear on mobile as well */
+            .privacy { padding: 1.05rem; }
+            .privacy-list { gap: 0.95rem; margin-block-start: 0.95rem; }
+            .p-item { padding-block-start: 0.9rem; }
+            .p-item h3 { font-size: 0.92rem; }
+            .privacy p, .privacy li { font-size: 0.84rem; line-height: 1.68; }
+
+            .closing-card { align-items: flex-start; flex-direction: column; }
+            .footer-in { flex-direction: column; align-items: flex-start; }
+            .to-top span { display: none; }
+            .to-top { padding: 0.5rem; }
+        }
+
+        @media (max-width: 26rem) {
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+            .stat { padding: 0.85rem 0.9rem; }
+            .chips li { font-size: 0.74rem; }
+            .eyebrow { letter-spacing: 0.12em; }
+        }
+
+        /* short landscape phones: do not let the sticky header eat the screen */
+        @media (max-height: 30rem) and (orientation: landscape) {
+            .site-header { position: static; }
+        }
+
+        /* 7. ACCESSIBILITY AND PRINT */
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+        @media (forced-colors: active) {
+            .feature-icon, .badge, .chips li, .screens-list .mark { border: 1px solid CanvasText; background: Canvas; color: CanvasText; }
+            .btn { border: 1px solid ButtonText; }
+        }
+        @media print {
+            body { background: #fff; }
+            .site-header, .skip-link, .hero-visual, .hero-actions, .chips, .closing, .to-top { display: none; }
+            .section { padding-block: 1.2rem; }
+            .card, .feature { box-shadow: none; break-inside: avoid; }
+        }
+
+        /* Asset placeholders: replace with EasyList icon and screenshots when ready. */
+        .brand-icon-placeholder {
+            display: grid; place-items: center; flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem;
+            border: 1px dashed var(--border); border-radius: 0.8rem; background: var(--accent-tint);
+            color: var(--accent-strong); font-size: 0.52rem; font-weight: 700; text-align: center;
+        }
+        .image-placeholder {
+            display: grid; place-items: center; width: 100%; height: 100%; min-height: 10rem;
+            padding: 1rem; background: linear-gradient(145deg, #F7EBCB, #E4E9F5);
+            color: var(--muted); font-size: 0.82rem; font-weight: 650; text-align: center;
+        }
+        .image-placeholder span { padding: 0.45rem 0.7rem; border: 1px dashed var(--border); border-radius: 0.7rem; background: rgba(255,255,255,.78); }
+        .feature-icon .icon-placeholder, .modal-icon .icon-placeholder {
+            display: grid; place-items: center; width: 100%; height: 100%;
+            color: currentColor; font-size: 0.48rem; font-weight: 700; letter-spacing: 0.02em;
+        }
+        .modal-icon .icon-placeholder { font-size: 0.55rem; }
+    </style>
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="wrap header-in">
+            <a class="brand" href="./index.html#easyListProject" aria-label="EasyList home">
+                <span class="brand-icon-placeholder" aria-hidden="true">Icon<br>placeholder</span>
+                <span>
+                    <span class="brand-name">EasyList</span>
+                    <span class="brand-role">One focused checklist</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Sections">
+                <a href="./index.html#easyListProject">Home</a>
+                <a href="#features">Features</a>
+                <a href="#screens">Screens</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#faq">Q&amp;A</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="wrap">
+            <section class="hero" aria-labelledby="heroTitle">
+                <div class="hero-copy">
+                    <p class="eyebrow">EasyList &middot; Version 5.0</p>
+                    <h1 id="heroTitle">One focused<br><span>checklist.</span></h1>
+                    <p class="lead">A fast, focused checklist for shopping, errands and daily tasks. Type an item or add it hands-free by voice, set priorities and local reminders, and track progress without accounts, folders or clutter.</p>
+                    <p class="tagline">Zero clutter. On your iPhone.</p>
+                    <ul class="chips" aria-label="Highlights">
+                        <li>No account</li>
+                        <li>Local list storage</li>
+                        <li>Works offline for typed lists</li>
+                    </ul>
+                    <p class="release-note">iPhone &middot; iOS 26.0 or later &middot; 5.0 (build 9) &middot; Shopping &amp; Productivity &middot; Age 4+ &middot; Free &middot; English (U.S.)</p>
+                </div>
+                <div class="hero-visual">
+                    <div class="phone" aria-label="EasyList screenshot placeholder">
+                        <div class="phone-screen"><div class="image-placeholder"><span>EasyList screen<br>image placeholder</span></div></div>
+                    </div>
+                    <p class="art-caption">App screen image placeholder.</p>
+                </div>
+            </section>
+
+            <section class="section" aria-label="Release facts">
+                <ul class="stats">
+                    <li class="stat"><strong>5.0</strong><span>Build 9 &middot; VP.EasyListApp</span></li>
+                    <li class="stat"><strong>iOS 26+</strong><span>iPhone only</span></li>
+                    <li class="stat"><strong>Shopping</strong><span>Productivity secondary</span></li>
+                    <li class="stat"><strong>Free &middot; 4+</strong><span>English (U.S.)</span></li>
+                </ul>
+            </section>
+
+            <section class="section" id="features" aria-labelledby="featuresTitle">
+                <div class="section-head">
+                    <p class="eyebrow">What it does</p>
+                    <h2 id="featuresTitle">A simple list for <span>everyday life.</span></h2>
+                    <p>EasyList keeps one checklist quick and clear, with typed and optional voice entry, priorities, reminders and progress in one flat list.</p>
+                    <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
+                </div>
+                <div class="feature-grid">
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>One focused checklist</h3><p>Keep one simple list for shopping, errands and daily tasks. There are no accounts, folders or extra lists to manage.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Quick, smart entry</h3><p>Type an item and press return. EasyList capitalizes each word, limits names to 80 characters, sorts the list and blocks duplicates, including simple plurals.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Rename from the row</h3><p>Press and hold an item to rename it. The current name starts selected; empty names and duplicates are blocked using the same name rules as item entry.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Hands-free voice</h3><p>Tap the microphone to add one item by voice. Voice starts off each time you open the app and depends on Apple Speech availability.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Priorities and reminders</h3><p>Set a priority date and optional time. Priority items move to the top; local reminders can appear at the chosen time or at 9:00 AM for a date-only priority. Settings can schedule a test reminder after 10 seconds.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Progress at a glance</h3><p>Mark items complete with the numbered circle. The header shows completed versus total, a progress bar and a percentage.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Undo and cleanup</h3><p>Undo a deletion for four seconds. Clear completed items or the whole list after confirmation.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Helpful details</h3><p>Find Helpful Tips, a feedback form, Privacy Policy and Terms of Use in the app.</p></div></article>
+                </div>
+            </section>
+
+            <section class="section" id="screens" aria-labelledby="screensTitle">
+                <div class="section-head">
+                    <p class="eyebrow">The screens</p>
+                    <h2 id="screensTitle">A clear list. <span>Nothing extra.</span></h2>
+                    <p>App screenshots and icon artwork will be added here later. Select a card to preview its placeholder.</p>
+                </div>
+                <div class="screens">
+                    <div class="screens-visual">
+                        <figure>
+                            <div class="phone" style="width:min(17rem,68vw);margin:0;">
+                                <div class="phone-screen"><div id="screenPreviewPlaceholder" class="image-placeholder"><span>List screen<br>image placeholder</span></div></div>
+                            </div>
+                            <p id="screenPreviewCaption" class="art-caption">Main checklist screen placeholder.</p>
+                        </figure>
+                    </div>
+                    <ul class="screens-list" role="group" aria-label="EasyList screen placeholders">
+                        <li><button type="button" class="screen-card" aria-pressed="true" data-caption="Main checklist screen placeholder." data-label="List screen"><span class="mark" aria-hidden="true">1</span><div><h3>One flat list</h3><p>Priority items first, then other items A–Z.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Rename item screen placeholder." data-label="Rename"><span class="mark" aria-hidden="true">2</span><div><h3>Rename an item</h3><p>Long-press a row to open Rename.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Voice entry screen placeholder." data-label="Voice entry"><span class="mark" aria-hidden="true">3</span><div><h3>Voice entry</h3><p>Add an item hands-free when you choose.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Priority reminder screen placeholder." data-label="Priorities"><span class="mark" aria-hidden="true">4</span><div><h3>Priorities</h3><p>Choose a date and optional reminder time.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Progress and settings screen placeholder." data-label="Progress"><span class="mark" aria-hidden="true">5</span><div><h3>Progress &amp; settings</h3><p>Track completion and manage reminders.</p></div></button></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="how" aria-labelledby="howTitle">
+                <div class="section-head"><p class="eyebrow">How it works</p><h2 id="howTitle">Start a list. <span>Keep moving.</span></h2></div>
+                <ol class="steps">
+                    <li class="step"><h3>Add an item</h3><p>Type a name and press return, or tap the microphone to speak one item.</p></li>
+                    <li class="step"><h3>Make it yours</h3><p>Rename from the long-press menu, or set a priority date and optional time.</p></li>
+                    <li class="step"><h3>Check things off</h3><p>Tap the numbered circle to complete an item and update your progress.</p></li>
+                    <li class="step"><h3>Keep it tidy</h3><p>Undo a recent delete, clear completed items or start fresh after confirmation.</p></li>
+                </ol>
+            </section>
+
+            <section class="section" id="care" aria-labelledby="careTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Care in the details</p>
+                    <h2 id="careTitle">Simple by design. <span>Clear about the rules.</span></h2>
+                    <p>EasyList keeps its scope focused and explains the limits that matter.</p>
+                    <p class="tap-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 014 0v6M13 11V9a2 2 0 014 0v2M17 11v-1a2 2 0 014 0v5a7 7 0 01-7 7h-1.5a7 7 0 01-5.6-2.8L4 15a2 2 0 013-2.5l2 2"/></svg><span>Tap any card below to find out more about it.</span></p>
+                </div>
+                <div class="honest-grid">
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>One list, one place</h3><p>EasyList is a single checklist, not a multi-list organizer. Your list is saved in one local JSON file on your iPhone.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Reminders stay local</h3><p>Priority and test reminders are local notifications. A same-day close reminder can be sent at most once per item per day.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>Voice is optional</h3><p>Hands-free mode starts off on every launch. Voice entry needs Apple Speech availability and asks for microphone and speech permission when used.</p></div></article>
+                    <article class="feature"><span class="feature-icon" aria-hidden="true"><span class="icon-placeholder">Icon</span></span><div><h3>No account or tracking</h3><p>No developer server, account, analytics or tracking. Typed list features work offline; optional voice depends on Apple Speech.</p></div></article>
+                </div>
+            </section>
+
+            <section class="section" id="privacy" aria-labelledby="privacyTitle">
+                <div class="section-head">
+                    <p class="eyebrow">Privacy and data</p>
+                    <h2 id="privacyTitle">Your list stays <span>on your iPhone.</span></h2>
+                    <p>EasyList has no accounts, developer server, tracking or analytics. The privacy information below reflects the supplied app documentation.</p>
+                </div>
+                <div class="card privacy">
+                    <span class="badge">No account &middot; No server &middot; No tracking</span>
+                    <div class="privacy-list">
+                        <div class="p-item"><h3>List and preferences</h3><p>Your list, including item names, completion state, timestamps and priority details, is saved in one local file, <strong>EasyListData.json</strong>, in the app's Documents folder. Small preferences, including reminder settings and voice-added item IDs, stay on your iPhone.</p></div>
+                        <div class="p-item"><h3>Voice entry</h3><p>Voice input starts off each time the app opens. Audio is not recorded or saved by EasyList. Apple Speech may process audio on device or on Apple's servers under Apple's privacy terms.</p></div>
+                        <div class="p-item"><h3>Local reminders</h3><p>Priority and test reminders are scheduled by iOS on your device; there is no push service. Reminder content may include an item name and chosen date or time. A same-day close reminder is tracked locally so it is sent at most once per item per day.</p></div>
+                        <div class="p-item"><h3>Feedback and email</h3><p>Feedback opens the in-app Mail composer addressed to <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>. EasyList keeps no copy. Optional name and reply-to details are included only if you choose to send the email.</p></div>
+                        <div class="p-item"><h3>Your control</h3><p>View and change list items in the app. Clear All Data deletes every item and cancels notifications, including a test reminder, while keeping one empty EasyList list. Deleting the app removes its local data, apart from any backup you keep.</p></div>
+                    </div>
+                    <p class="policy-note">For the full policy and terms, open Settings &rarr; Legal in EasyList. This page is informational and does not replace those in-app documents.</p>
+                </div>
+            </section>
+
+            <section class="section" id="faq" aria-labelledby="faqTitle">
+                <div class="section-head"><p class="eyebrow">Q&amp;A</p><h2 id="faqTitle">Short answers <span>to common questions.</span></h2></div>
+                <div class="faq">
+                    <details><summary>Does EasyList need an account?</summary><p>No. EasyList is free and needs no login.</p></details>
+                    <details><summary>Where is my list stored?</summary><p>In one local JSON file in the app's Documents folder on your iPhone. Small preferences are also kept on the device.</p></details>
+                    <details><summary>Can I use it offline?</summary><p>Typed list features work offline. Voice entry depends on Apple Speech availability.</p></details>
+                    <details><summary>How does voice entry work?</summary><p>Tap the microphone, wait for “Listening”, say one item, then pause. Tap the mic again or say “done” to stop. Hands-free mode starts off each time you open the app.</p></details>
+                    <details><summary>How do priority reminders work?</summary><p>A timed priority can remind at its chosen time; a date-only priority uses 9:00 AM. A priority for today can also send a close reminder shortly after the app closes when the current time is 9:00 AM or later. Timed priorities also need a chosen time of 9:00 AM or later for that close reminder. It is sent at most once per item per day. Settings also has Send Test Reminder, which schedules one local notification after 10 seconds.</p></details>
+                    <details><summary>Can I rename an item?</summary><p>Yes. Press and hold an item and choose Rename. Names are limited to 80 characters; empty names and duplicates are blocked.</p></details>
+                    <details><summary>Where are the screenshots and icon?</summary><p>They are placeholders on this page and can be added later.</p></details>
+                    <details><summary>How can I contact the developer?</summary><p>Email <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>. The app's feedback form is also available in Settings.</p></details>
+                </div>
+            </section>
+
+            <section class="closing" aria-label="Contact">
+                <div class="closing-card"><div><p class="eyebrow">Version 5.0 &middot; Build 9</p><h2>One focused checklist.</h2><p>Zero clutter. On your iPhone.</p></div><a class="btn" href="mailto:varun1329@icloud.com">Contact the developer</a></div>
+            </section>
+        </div>
+    </main>
+
+    <a class="to-top" href="#top" aria-label="Back to the top of this page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M6 11l6-6 6 6"/></svg><span>Top</span></a>
+    <footer class="site-footer"><div class="wrap footer-in"><p>&copy; 2026 Varun Patel &middot; EasyList</p><a href="mailto:varun1329@icloud.com">Support</a></div></footer>
+
+    <div class="modal" id="featureModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <div class="modal-panel">
+            <button class="modal-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <div class="modal-icon" id="modalIcon" aria-hidden="true"></div>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-text" id="modalText"></p>
+            <p class="quote modal-quote" id="modalQuote" hidden></p>
+            <p class="modal-hint">Tap the cross or anywhere outside to close</p>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var mq = window.matchMedia('(max-width: 48rem)');
+            var modal = document.getElementById('featureModal');
+            var iconBox = document.getElementById('modalIcon');
+            var titleEl = document.getElementById('modalTitle');
+            var textEl = document.getElementById('modalText');
+            var quoteEl = document.getElementById('modalQuote');
+            var closeBtn = modal.querySelector('.modal-close');
+            var lastTile = null;
+            function openModal(tile) {
+                var cs = getComputedStyle(tile);
+                var icon = tile.querySelector('.feature-icon .icon-placeholder');
+                iconBox.innerHTML = '';
+                if (icon) iconBox.appendChild(icon.cloneNode(true));
+                iconBox.style.setProperty('--m-color', cs.getPropertyValue('--feature-color'));
+                iconBox.style.setProperty('--m-bg', cs.getPropertyValue('--feature-bg'));
+                titleEl.textContent = tile.querySelector('h3').textContent;
+                var bodyP = tile.querySelector('p:not(.quote)');
+                textEl.textContent = bodyP ? bodyP.textContent : '';
+                var quoteP = tile.querySelector('p.quote');
+                if (quoteP) { quoteEl.textContent = quoteP.textContent; quoteEl.hidden = false; }
+                else { quoteEl.textContent = ''; quoteEl.hidden = true; }
+                lastTile = tile;
+                modal.hidden = false;
+                document.body.classList.add('modal-open');
+                closeBtn.focus();
+            }
+            function closeModal() {
+                if (modal.hidden) return;
+                modal.hidden = true;
+                document.body.classList.remove('modal-open');
+                if (lastTile) lastTile.focus();
+            }
+            document.querySelectorAll('.feature').forEach(function (tile) {
+                tile.setAttribute('tabindex', '0');
+                tile.setAttribute('role', 'button');
+                tile.setAttribute('aria-haspopup', 'dialog');
+                tile.addEventListener('click', function () { if (mq.matches) openModal(tile); });
+                tile.addEventListener('keydown', function (event) {
+                    if (mq.matches && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openModal(tile); }
+                });
+            });
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', function (event) { if (!event.target.closest('.modal-panel')) closeModal(); });
+            document.addEventListener('keydown', function (event) { if (event.key === 'Escape') closeModal(); });
+            if (mq.addEventListener) mq.addEventListener('change', function () { if (!mq.matches) closeModal(); });
+        })();
+    </script>
+    <script>
+        (function () {
+            var cards = Array.prototype.slice.call(document.querySelectorAll('.screens-list .screen-card'));
+            var preview = document.getElementById('screenPreviewPlaceholder');
+            var caption = document.getElementById('screenPreviewCaption');
+            if (!cards.length || !preview || !caption) return;
+            cards.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    cards.forEach(function (card) { card.setAttribute('aria-pressed', card === button ? 'true' : 'false'); });
+                    var label = button.getAttribute('data-label') || 'EasyList screen';
+                    var text = button.getAttribute('data-caption') || 'Screen image placeholder.';
+                    preview.querySelector('span').textContent = label + ' image placeholder';
+                    caption.textContent = text;
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
