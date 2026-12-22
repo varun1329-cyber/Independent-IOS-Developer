@@ -12,7 +12,7 @@ WHAT THIS PAGE IS
   match the companion Trips-Manager page and the portfolio.
 
 ASSETS
-  App icon, screenshots and feature artwork are placeholders for later assets.
+  EasyListIcon.jpeg and the five numbered app screenshots are stored beside this file.
 
 FACTS
   App details are based on the supplied App Store upload information and project documentation.
@@ -31,7 +31,7 @@ LAYOUT NOTE
     <meta name="description" content="EasyList is a fast, focused iPhone checklist for shopping, errands and daily tasks. Type or speak items, set priorities and reminders, and track progress. Your list stays on your iPhone.">
     <meta name="author" content="Varun Patel">
     <title>EasyList - One Focused Checklist for iPhone</title>
-    <!-- Add the EasyList favicon asset when the icon artwork is ready. -->
+    <link rel="icon" href="EasyListIcon.jpeg" type="image/jpeg">
     <style>
         /* 1. TOKENS - Gold & Light theme shared with index.html */
         :root {
@@ -546,18 +546,6 @@ LAYOUT NOTE
             .card, .feature { box-shadow: none; break-inside: avoid; }
         }
 
-        /* Asset placeholders: replace with EasyList icon and screenshots when ready. */
-        .brand-icon-placeholder {
-            display: grid; place-items: center; flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem;
-            border: 1px dashed var(--border); border-radius: 0.8rem; background: var(--accent-tint);
-            color: var(--accent-strong); font-size: 0.52rem; font-weight: 700; text-align: center;
-        }
-        .image-placeholder {
-            display: grid; place-items: center; width: 100%; height: 100%; min-height: 10rem;
-            padding: 1rem; background: linear-gradient(145deg, #F7EBCB, #E4E9F5);
-            color: var(--muted); font-size: 0.82rem; font-weight: 650; text-align: center;
-        }
-        .image-placeholder span { padding: 0.45rem 0.7rem; border: 1px dashed var(--border); border-radius: 0.7rem; background: rgba(255,255,255,.78); }
         .feature-icon .icon-placeholder, .modal-icon .icon-placeholder {
             display: grid; place-items: center; width: 100%; height: 100%;
             color: currentColor; font-size: 0.48rem; font-weight: 700; letter-spacing: 0.02em;
@@ -571,15 +559,15 @@ LAYOUT NOTE
 
     <header class="site-header">
         <div class="wrap header-in">
-            <a class="brand" href="./index.html#easyListProject" aria-label="EasyList home">
-                <span class="brand-icon-placeholder" aria-hidden="true">Icon<br>placeholder</span>
+            <a class="brand" href="index.html#easyListProject" aria-label="EasyList home">
+                <img src="EasyListIcon.jpeg" alt="" width="1024" height="1024">
                 <span>
                     <span class="brand-name">EasyList</span>
                     <span class="brand-role">One focused checklist</span>
                 </span>
             </a>
             <nav class="site-nav" aria-label="Sections">
-                <a href="./index.html#easyListProject">Home</a>
+                <a href="index.html#easyListProject">Home</a>
                 <a href="#features">Features</a>
                 <a href="#screens">Screens</a>
                 <a href="#privacy">Privacy</a>
@@ -604,10 +592,10 @@ LAYOUT NOTE
                     <p class="release-note">iPhone &middot; iOS 26.0 or later &middot; 5.0 (build 9) &middot; Shopping &amp; Productivity &middot; Age 4+ &middot; Free &middot; English (U.S.)</p>
                 </div>
                 <div class="hero-visual">
-                    <div class="phone" aria-label="EasyList screenshot placeholder">
-                        <div class="phone-screen"><div class="image-placeholder"><span>EasyList screen<br>image placeholder</span></div></div>
+                    <div class="phone" aria-label="EasyList checklist screenshot">
+                        <div class="phone-screen"><img src="01 - One Focused Checklist.png" alt="EasyList showing one focused checklist" width="1206" height="2622"></div>
                     </div>
-                    <p class="art-caption">App screen image placeholder.</p>
+                    <p class="art-caption">One focused checklist. Nothing extra.</p>
                 </div>
             </section>
 
@@ -643,23 +631,23 @@ LAYOUT NOTE
                 <div class="section-head">
                     <p class="eyebrow">The screens</p>
                     <h2 id="screensTitle">A clear list. <span>Nothing extra.</span></h2>
-                    <p>App screenshots and icon artwork will be added here later. Select a card to preview its placeholder.</p>
+                    <p>See how EasyList keeps everyday tasks simple, from quick entry to private, local storage. Select a screen to preview it.</p>
                 </div>
                 <div class="screens">
                     <div class="screens-visual">
                         <figure>
                             <div class="phone" style="width:min(17rem,68vw);margin:0;">
-                                <div class="phone-screen"><div id="screenPreviewPlaceholder" class="image-placeholder"><span>List screen<br>image placeholder</span></div></div>
+                                <div class="phone-screen"><img id="screenPreviewImage" src="01 - One Focused Checklist.png" alt="EasyList showing one focused checklist" width="1206" height="2622"></div>
                             </div>
-                            <p id="screenPreviewCaption" class="art-caption">Main checklist screen placeholder.</p>
+                            <p id="screenPreviewCaption" class="art-caption">One focused checklist, ready for everyday tasks.</p>
                         </figure>
                     </div>
-                    <ul class="screens-list" role="group" aria-label="EasyList screen placeholders">
-                        <li><button type="button" class="screen-card" aria-pressed="true" data-caption="Main checklist screen placeholder." data-label="List screen"><span class="mark" aria-hidden="true">1</span><div><h3>One flat list</h3><p>Priority items first, then other items A–Z.</p></div></button></li>
-                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Rename item screen placeholder." data-label="Rename"><span class="mark" aria-hidden="true">2</span><div><h3>Rename an item</h3><p>Long-press a row to open Rename.</p></div></button></li>
-                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Voice entry screen placeholder." data-label="Voice entry"><span class="mark" aria-hidden="true">3</span><div><h3>Voice entry</h3><p>Add an item hands-free when you choose.</p></div></button></li>
-                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Priority reminder screen placeholder." data-label="Priorities"><span class="mark" aria-hidden="true">4</span><div><h3>Priorities</h3><p>Choose a date and optional reminder time.</p></div></button></li>
-                        <li><button type="button" class="screen-card" aria-pressed="false" data-caption="Progress and settings screen placeholder." data-label="Progress"><span class="mark" aria-hidden="true">5</span><div><h3>Progress &amp; settings</h3><p>Track completion and manage reminders.</p></div></button></li>
+                    <ul class="screens-list" role="group" aria-label="EasyList screen previews">
+                        <li><button type="button" class="screen-card" aria-pressed="true" data-image="01 - One Focused Checklist.png" data-alt="EasyList showing one focused checklist" data-caption="One focused checklist, ready for everyday tasks." data-label="One Focused Checklist"><span class="mark" aria-hidden="true">1</span><div><h3>One focused checklist</h3><p>Keep shopping, errands and daily tasks in one clear list.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-image="02 - Smart Item Entry.png" data-alt="EasyList smart item entry screen" data-caption="Add and manage items with quick, smart entry." data-label="Smart Item Entry"><span class="mark" aria-hidden="true">2</span><div><h3>Smart item entry</h3><p>Add items quickly and keep names clear and consistent.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-image="03 - Priorities and Reminders.png" data-alt="EasyList priorities and reminders screen" data-caption="Prioritize what matters and choose local reminders." data-label="Priorities and Reminders"><span class="mark" aria-hidden="true">3</span><div><h3>Priorities &amp; reminders</h3><p>Bring important items forward and set local reminders.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-image="04 - Hands-Free Voice.png" data-alt="EasyList hands-free voice entry screen" data-caption="Add one item hands-free when you choose." data-label="Hands-Free Voice"><span class="mark" aria-hidden="true">4</span><div><h3>Hands-free voice</h3><p>Speak an item whenever voice entry is useful.</p></div></button></li>
+                        <li><button type="button" class="screen-card" aria-pressed="false" data-image="05 - Private and Local.png" data-alt="EasyList private and local storage screen" data-caption="Your list stays on your iPhone, with no account required." data-label="Private and Local"><span class="mark" aria-hidden="true">5</span><div><h3>Private &amp; local</h3><p>No account or developer server; your list stays on-device.</p></div></button></li>
                     </ul>
                 </div>
             </section>
@@ -717,7 +705,7 @@ LAYOUT NOTE
                     <details><summary>How does voice entry work?</summary><p>Tap the microphone, wait for “Listening”, say one item, then pause. Tap the mic again or say “done” to stop. Hands-free mode starts off each time you open the app.</p></details>
                     <details><summary>How do priority reminders work?</summary><p>A timed priority can remind at its chosen time; a date-only priority uses 9:00 AM. A priority for today can also send a close reminder shortly after the app closes when the current time is 9:00 AM or later. Timed priorities also need a chosen time of 9:00 AM or later for that close reminder. It is sent at most once per item per day. Settings also has Send Test Reminder, which schedules one local notification after 10 seconds.</p></details>
                     <details><summary>Can I rename an item?</summary><p>Yes. Press and hold an item and choose Rename. Names are limited to 80 characters; empty names and duplicates are blocked.</p></details>
-                    <details><summary>Where are the screenshots and icon?</summary><p>They are placeholders on this page and can be added later.</p></details>
+                    <details><summary>Where are the screenshots and icon?</summary><p>The app icon and five current app screens are shown on this page.</p></details>
                     <details><summary>How can I contact the developer?</summary><p>Email <a href="mailto:varun1329@icloud.com">varun1329@icloud.com</a>. The app's feedback form is also available in Settings.</p></details>
                 </div>
             </section>
@@ -794,16 +782,15 @@ LAYOUT NOTE
     <script>
         (function () {
             var cards = Array.prototype.slice.call(document.querySelectorAll('.screens-list .screen-card'));
-            var preview = document.getElementById('screenPreviewPlaceholder');
+            var preview = document.getElementById('screenPreviewImage');
             var caption = document.getElementById('screenPreviewCaption');
             if (!cards.length || !preview || !caption) return;
             cards.forEach(function (button) {
                 button.addEventListener('click', function () {
                     cards.forEach(function (card) { card.setAttribute('aria-pressed', card === button ? 'true' : 'false'); });
-                    var label = button.getAttribute('data-label') || 'EasyList screen';
-                    var text = button.getAttribute('data-caption') || 'Screen image placeholder.';
-                    preview.querySelector('span').textContent = label + ' image placeholder';
-                    caption.textContent = text;
+                    preview.src = button.getAttribute('data-image');
+                    preview.alt = button.getAttribute('data-alt');
+                    caption.textContent = button.getAttribute('data-caption');
                 });
             });
         })();

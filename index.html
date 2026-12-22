@@ -16,7 +16,7 @@
   2.  Header        Brand and "Get in Touch" button.
   3.  #hero         Portrait, name, bio, social icons, "My Journey" button.
   4.  #toolbox      Build tools, ranked AI tools, principles.
-  5.  #work         Carousel: EasyListManager and Trips-Manager.
+  5.  #work         Carousel: EasyList and Trips-Manager.
   6.  Dialogs       Tool details, My Journey, email confirmation.
   7.  Footer        Identity and technology line.
   8.  <script>      Dialogs, tool text, carousel, then the FILES list.
@@ -468,17 +468,17 @@ html,body{background:linear-gradient(#F4F6FB,#E4E9F5) fixed / 100% 100% no-repea
         <div id="projectCarousel" class="carousel" tabindex="0" aria-label="Scrollable projects" aria-describedby="projectScrollHint">
 
           <!-- Slide 1: EasyList. -->
-          <article id="easyListProject" role="group" aria-roledescription="slide" aria-label="1 of 2: EasyListManager">
-            <div class="project"><a href="EasyList.html" aria-label="View EasyListManager details page">
+          <article id="easyListProject" role="group" aria-roledescription="slide" aria-label="1 of 2: EasyList">
+            <div class="project"><a href="./EasyList.html" aria-label="View EasyList details page">
               <div class="art art-easy" aria-hidden="true">
-                <div class="app-icon"><img data-file="easylistIcon" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20rx%3D%2740%27%20fill%3D%27%23F7EBCB%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2752%25%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2744%27%20fill%3D%27%237F5A0E%27%3EApp%20icon%3C/text%3E%3C/svg%3E" alt="EasyListManager icon" width="400" height="400"></div>
+                <div class="app-icon"><img data-file="easylistIcon" src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27400%27%20height%3D%27400%27%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20rx%3D%2740%27%20fill%3D%27%23F7EBCB%27/%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2752%25%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2744%27%20fill%3D%27%237F5A0E%27%3EApp%20icon%3C/text%3E%3C/svg%3E" alt="EasyList icon" width="400" height="400"></div>
                 <span class="art-caption" style="color:#536b83">One focused list - Zero clutter</span>
               </div>
               <div class="project-body">
                 <div class="meta"><span><i aria-hidden="true"></i>Personal project</span><span>01 / 02</span></div>
-                <h3>EasyListManager <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
+                <h3>EasyList <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></h3>
                 <p class="project-desc">Create list with quick/smart hands-free voice inputs, duplicate prevention, progress tracking and one tap cleanup actions.</p>
-                <ul class="tags" aria-label="EasyListManager technologies and category"><li>iOS</li><li>SwiftUI</li><li>Productivity</li></ul>
+                <ul class="tags" aria-label="EasyList technologies and category"><li>iOS</li><li>SwiftUI</li><li>Productivity</li></ul>
                 <p class="project-foot"><span>My first app-building chapter</span><span>Explore Project &rarr;</span></p>
               </div>
             </a></div>
@@ -504,11 +504,11 @@ html,body{background:linear-gradient(#F4F6FB,#E4E9F5) fixed / 100% 100% no-repea
 
         <!-- Dots are navigation controls (not links). -->
         <div class="dots" role="group" aria-label="Choose a project">
-          <button type="button" class="dot" data-project-index="0" aria-label="Show EasyListManager, project 1 of 2" aria-controls="projectCarousel" aria-current="true"><span aria-hidden="true"></span></button>
+          <button type="button" class="dot" data-project-index="0" aria-label="Show EasyList, project 1 of 2" aria-controls="projectCarousel" aria-current="true"><span aria-hidden="true"></span></button>
           <button type="button" class="dot" data-project-index="1" aria-label="Show Trips-Manager, project 2 of 2" aria-controls="projectCarousel"><span aria-hidden="true"></span></button>
         </div>
         <p id="projectScrollHint" class="hint">Swipe or scroll sideways to explore · Click a dot to switch projects</p>
-        <p id="projectPosition" class="sr-only" aria-live="polite" aria-atomic="true">Project 1 of 2: EasyListManager</p>
+        <p id="projectPosition" class="sr-only" aria-live="polite" aria-atomic="true">Project 1 of 2: EasyList</p>
       </div>
     </div>
   </section>
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const slides = Array.from(track.querySelectorAll(':scope > article'));
   const dots = Array.from(document.querySelectorAll('[data-project-index]'));
   const positionText = $('projectPosition');
-  const projectNames = ['EasyListManager', 'Trips-Manager'];
+  const projectNames = ['EasyList', 'Trips-Manager'];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function projectIndexFromHash() {
