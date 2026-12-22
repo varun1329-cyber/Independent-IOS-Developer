@@ -828,9 +828,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Before leaving for a project page, store its fragment in THIS history entry
   // so the browser Back button returns to the same slide (replaceState adds no entry).
-  slides.forEach((slide, i) => {
+  slides.forEach(slide => {
     slide.querySelector('a[href]')?.addEventListener('click', e => {
-      if (i !== activeIndex) { e.preventDefault(); goToProject(i); return; }
       if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       try {
         const url = new URL(location.href);
