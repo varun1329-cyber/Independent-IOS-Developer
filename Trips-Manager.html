@@ -16,7 +16,8 @@ ASSETS
   ./Home_TripCard.png                 home screen, tall screenshot
 
 FACTS
-  Taken from README.md, Project_Doc.md and AppStoreInfo.md for 1.0 (build 1.0).
+  Taken from README.md, Project_Doc.md, AppStoreInfo.md and AppStoreUploadInfo.md.
+  Current project information: 1.0 (build 1.0), updated Dec 21, 2026.
   No App Store download link is invented: there is no listing URL yet.
 
 LAYOUT NOTE
@@ -28,7 +29,7 @@ LAYOUT NOTE
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#F4F6FB">
-    <meta name="description" content="Trips-Manager is a private travel planner and multi-currency expense tracker for iPhone. Plan trips, keep a budget, log spending in any currency and export a full PDF report. Your data stays on your phone.">
+    <meta name="description" content="Trips-Manager is a private iPhone travel planner and multi-currency expense tracker. Plan trips, organize checklists and itineraries, track budgets, and log expenses in any currency. Your trip records stay on your device.">
     <meta name="author" content="Varun Patel">
     <title>Trips-Manager - Private Travel Planner for iPhone</title>
     <link rel="icon" href="./AppIcon.jpeg" type="image/jpeg">
@@ -579,7 +580,7 @@ LAYOUT NOTE
                     <p class="eyebrow">Trips-Manager &middot; Version 1.0</p>
                     <h1 id="heroTitle">Plan the trip.<br><span>Track every currency.</span></h1>
                     <p class="lead">A private travel planner and multi-currency expense tracker for iPhone. Set the dates, keep the budget, log each expense in its own currency, then take the whole trip home in a PDF.</p>
-                    <p class="tagline">You have chosen the trip location and dates. Leave the rest to us.</p>
+                    <p class="tagline">You have chosen Trip Location and Dates. Leave the rest to Trips-Manager.</p>
 
                     <ul class="chips" aria-label="Highlights">
                         <li>No account</li>
@@ -604,7 +605,7 @@ LAYOUT NOTE
                     <li class="stat"><strong>1.0</strong><span>Version and build</span></li>
                     <li class="stat"><strong>iOS 17+</strong><span>iPhone only</span></li>
                     <li class="stat"><strong>0</strong><span>Accounts to create</span></li>
-                    <li class="stat"><strong>1</strong><span>JSON file holds it all</span></li>
+                    <li class="stat"><strong>1</strong><span>Protected trip data file</span></li>
                 </ul>
             </section>
 
@@ -623,7 +624,7 @@ LAYOUT NOTE
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8.5 14.5l7 5M15.5 14.5l-7 5"/></svg></span>
-                        <div><h3>No double-booked dates</h3><p>Two trips cannot share a date. The form names the saved trip and says why Save is blocked, before the clash exists.</p></div>
+                        <div><h3>No double-booked dates</h3><p>Two trips cannot share a date. The form names the trip with overlapping dates and keeps Save hidden until you resolve the conflict.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg></span>
@@ -631,27 +632,27 @@ LAYOUT NOTE
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19h-2"/></svg></span>
-                        <div><h3>Budgets that fit the trip</h3><p>Count every expense, or only the days of the trip. See what you spent, what is left and how far over the budget you are.</p></div>
+                        <div><h3>Budgets that fit the trip</h3><p>Choose All Inclusive or During Trip Only. Track spending across 20 expense categories and see what you spent, what is left and how far over budget you are.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3M12 14v3"/></svg></span>
-                        <div><h3>A grace day, then a fixed record</h3><p>On the day after the trip ends, expenses stay open while the details lock. From the next day the trip is read-only and shows a final summary.</p></div>
+                        <div><h3>A grace day, then a fixed record</h3><p>On the day after the trip ends, expenses, planning items and itinerary plans stay editable while trip details lock. From the next day the record is read-only; export and trip deletion remain available.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></span>
-                        <div><h3>Plans and packing, together</h3><p>Keep a pre-trip checklist with optional due dates and times. Add plans to each day and tick them complete. Every date stays inside the trip.</p></div>
+                        <div><h3>Plans and packing, together</h3><p>Use the inline checklist for planning, set optional dates and times, add priority and opt-in reminders, then build an itinerary for each trip day. Planning due dates stop the day before the trip; itinerary plans stay within its dates.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>
-                        <div><h3>Reminders before you go</h3><p>Local reminders at 9:00 AM the day before, and on the day a trip starts. Tap the reminder to open that trip.</p></div>
+                        <div><h3>Reminders before you go</h3><p>Local trip-start reminders fire at 9:00 AM the day before and on the start day. Planning reminders are opt-in per item and need a date and time. A test reminder arrives about 10 seconds after you leave the app.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-                        <div><h3>Weather and place, at a glance</h3><p>The greeting can show today's weather where you are. Trip cards carry a map band. Location is optional and never used in the background.</p></div>
+                        <div><h3>Weather and place, at a glance</h3><p>The greeting can show today's weather where you are, and itinerary day cards can show a 16-day forecast for the destination. Trip cards carry a map band. Location is optional and never used in the background.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span>
-                        <div><h3>Reports you can keep</h3><p>Export one trip or every trip as an A4 PDF, with overview, planning, itinerary and spending sections. Import an earlier PDF to restore or merge a trip.</p></div>
+                        <div><h3>Reports and imports you can review</h3><p>Export one trip or every trip as an A4 PDF, with overview, planning, itinerary and spending sections. Restore or merge from a Trips-Manager PDF, or import flight bookings and itinerary files, photos or text after preview.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 12l3 3 5-6"/></svg></span>
@@ -659,11 +660,11 @@ LAYOUT NOTE
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                        <div><h3>Private by design</h3><p>No account, no app server, no ads and no analytics. Trips, plans and expenses sit in one protected file on your iPhone.</p></div>
+                        <div><h3>Private by design</h3><p>No account, app-operated servers, ads or analytics. Trip records are stored in a protected file on your iPhone; preferences and caches are stored separately on device.</p></div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></svg></span>
-                        <div><h3>Clear words, no dead buttons</h3><p>Save appears only after you change something. If a button is blocked, a line under the form says what to fix.</p></div>
+                        <div><h3>Clear forms, clear feedback</h3><p>New forms show Save only when valid; edit forms also require a real change. If a save is blocked, an alert explains what to fix. Cancel asks before discarding unsaved changes.</p></div>
                     </article>
                 </div>
             </section>
@@ -671,8 +672,8 @@ LAYOUT NOTE
             <section class="section" id="screens" aria-labelledby="screensTitle">
                 <div class="section-head">
                     <p class="eyebrow">The screens</p>
-                    <h2 id="screensTitle">One card at a time. <span>Every fact in place.</span></h2>
-                    <p>The home screen leads with the trip you need now. The footer holds Home, Past Trips, Profile and Search.</p>
+                    <h2 id="screensTitle">A live trip carousel. <span>Every fact in place.</span></h2>
+                    <p>The home screen leads with the trip you need now. The footer holds Home, Past Trips and Profile; Search appears when the active trip list has more than four trips.</p>
                 </div>
 
                 <div class="screens">
@@ -729,7 +730,7 @@ LAYOUT NOTE
                 </div>
                 <ol class="steps">
                     <li class="step"><h3>Add the trip</h3><p>Name, place, dates, trip currency and an optional budget. The app stops a date clash before it is saved.</p></li>
-                    <li class="step"><h3>Plan the details</h3><p>Add checklist items with due dates, then plans for each day. Every date stays inside the trip.</p></li>
+                    <li class="step"><h3>Plan the details</h3><p>Add checklist items inline, set optional priority and reminders, then add itinerary plans to trip days. Review imports before adding them.</p></li>
                     <li class="step"><h3>Log the spending</h3><p>Add each expense in the currency you paid. The app saves the rate for that date and shows the home total.</p></li>
                     <li class="step"><h3>Keep the record</h3><p>Export a PDF, share the itinerary as an image, then read the final summary when the trip locks.</p></li>
                 </ol>
@@ -746,17 +747,15 @@ LAYOUT NOTE
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
                         <div>
-                            <h3>Save only when something changed</h3>
-                            <p>In every edit screen, Save appears after you change a field. With no change, Cancel is the only button, and one line under the form says why.</p>
-                            <p class="quote">No changes yet. Change a field to show Save.</p>
+                            <h3>Save only when ready</h3>
+                            <p>New Trip shows Save only when its fields are valid. Edit screens also require a real change. If a save is blocked, an alert explains the issue; Cancel asks before discarding unsaved changes.</p>
                         </div>
                     </article>
                     <article class="feature">
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span>
                         <div>
                             <h3>Every block is explained</h3>
-                            <p>A name is missing, a date sits outside the trip, the trip is read only, or a blocked settings row has nothing to clear. Each case says so on screen, in plain words.</p>
-                            <p class="quote">Enter a trip name to enable Save.</p>
+                            <p>A missing name, invalid date, read-only trip or unavailable exchange rate is explained where it matters. Forms keep Save hidden until the required data is valid.</p>
                         </div>
                     </article>
                     <article class="feature">
@@ -770,7 +769,7 @@ LAYOUT NOTE
                         <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
                         <div>
                             <h3>Imports show the plan</h3>
-                            <p>A PDF or an itinerary image opens a preview first. The app names what it will add, what it will skip and why, before anything is saved.</p>
+                            <p>PDF, itinerary image, flight booking and general itinerary imports are reviewed on device first. The preview shows what will be added, skipped, updated or removed before anything is saved.</p>
                         </div>
                     </article>
                 </div>
@@ -796,8 +795,8 @@ LAYOUT NOTE
                             <h3>Network requests</h3>
                             <ul>
                                 <li>Exchange-rate requests send only currency codes and dates. They never include names, places, notes or amounts.</li>
-                                <li>Weather requests send coordinates only. The location fix is not written to disk.</li>
-                                <li>Place names can go to Apple's geocoder for the map and the weather lookup.</li>
+                                <li>Weather requests send coordinates, time zone, temperature unit and requested weather fields. The device location fix is held in memory, not saved to the profile or trips.</li>
+                                <li>Destination text can go to Apple's geocoder for map thumbnails and itinerary forecasts; a blank destination sends no place lookup.</li>
                                 <li>Location is optional. When you allow it, one approximate fix supports the home-country suggestion and today's weather. The app does not track you in the background.</li>
                             </ul>
                         </div>
@@ -814,7 +813,7 @@ LAYOUT NOTE
 
                         <div class="p-item">
                             <h3>Your control</h3>
-                            <p>You can edit or delete any trip, expense, planning item or plan. Clear All Data removes every saved trip and keeps your profile and settings. Deleting the app removes its local data, apart from any backup you keep.</p>
+                            <p>You can delete a trip at any time. Expenses, planning items and itinerary plans remain editable through the trip's grace day; after that the record is read-only, but you can still export or delete the trip and edit your profile. Clear All Data removes trips and reminders but keeps your profile, settings, saved rates and caches. Deleting the app removes its local data, apart from any backup you keep.</p>
                         </div>
                     </div>
                 </div>
@@ -841,7 +840,7 @@ LAYOUT NOTE
                     </details>
                     <details>
                         <summary>What is the grace day?</summary>
-                        <p>It is the day after the trip ends. On that day you can still add a missing expense. From the next day the trip is read only and shows a final summary.</p>
+                        <p>It is the day after the trip ends. Expenses, planning items and itinerary plans can still be added, edited, deleted or completed, while trip details are locked. From the next day the record is read-only and shows a final summary; export and trip deletion remain available.</p>
                     </details>
                     <details>
                         <summary>Which currencies can I log?</summary>
@@ -871,7 +870,7 @@ LAYOUT NOTE
                     <div>
                         <p class="eyebrow">Version 1.0</p>
                         <h2>Plan the trip. Keep the record.</h2>
-                        <p>One theme, one data file, and the whole trip in your pocket.</p>
+                        <p>One light theme, private trip records and the whole trip in your pocket.</p>
                     </div>
                 </div>
             </section>
